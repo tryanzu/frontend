@@ -11,7 +11,7 @@ const { a, div, input, form, p } = helpers(h);
 async function fetchUsers(query, callback) {
     if (!query) return;
     const users = await requestMentionable(query);
-    callback(users.map(user => ({ name: user.Username, id: user.Username })));
+    callback(users.map(user => ({ name: user.username, id: user.username })));
 }
 
 export const ChatMessageInput = memo(function ({ state, effects, chan }) {
