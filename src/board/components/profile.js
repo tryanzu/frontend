@@ -117,7 +117,9 @@ function Profile({ match, state, effects }) {
                             span('.label.label-success', t`Perfíl confirmado`),
                     ])
                 ),
-            user.email &&
+            // Email is private: shown, and editable, only on the own profile.
+            owner &&
+                user.email &&
                 h(
                     UpdatableProfileField,
                     {
@@ -130,7 +132,7 @@ function Profile({ match, state, effects }) {
                     },
                     p('.flex-auto', user.email)
                 ),
-            editable &&
+            owner &&
                 h(
                     'div.form-group.center',
                     { style: { maxWidth: 400 } },
